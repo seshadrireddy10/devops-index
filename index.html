@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Login Page</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            overflow: hidden;
+        }
+
+        /* Ambient Background Decorative Blobs */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        body::before {
+            background: rgba(255, 255, 255, 0.15);
+            top: -50px;
+            left: -50px;
+        }
+        body::after {
+            background: rgba(255, 255, 255, 0.1);
+            bottom: -50px;
+            right: -50px;
+        }
+
+        /* Glassmorphism Login Container */
+        .login-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* Header UI Text */
+        .login-header h2 {
+            color: #ffffff;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #e0e7ff;
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+
+        /* Form Controls */
+        .input-group {
+            position: relative;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            outline: none;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Utilities Section (Remember Me & Forgot Password) */
+        .form-utils {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            margin-right: 6px;
+            accent-color: #4f46e5;
+        }
+
+        .forgot-password {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+            opacity: 0.9;
+        }
+
+        /* Submit Action Button */
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #ffffff;
+            border: none;
+            border-radius: 8px;
+            color: #4f46e5;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+OBOBOB        }
+
+OBOBOB        .login-btn:hover {
+            background: #f3f4f6;
+            transform: translateY(-1px);
+OBOBOB        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Footer/Sign up navigation link */
+        .login-footer {
+            margin-top: 32px;
+            font-size: 0.85rem;
+            color: #e0e7ff;
+        }
+
+OBOBOB        .login-footer a {
+            color: #ffffff;
+            text-decoration: none;
+OBOBOB            font-weight: 600;
+        }
+OBOBOB
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsiveness adjustments */
+        @media (max-width: 440px) {
+            body {
+                padding: 20px;
+            }
+            .login-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Welcome To Devops</h2>
+            <p>Please enter your details to sign in</p>
+        </div>
+
+        <form action="#" method="POST">
+           <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required autocomplete="email">
+           </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-utils">
+                <label class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-password">Forgot password?</a>
+           </div>
+
+           <button type="submit" class="login-btn">Sign In</button>
+        </form>
+
+        <div class="login-footer">
+            <p>Don't have an account? <a href="#">Sign up for free</a></p>
+        </div>
+    </div>
+
+</body>
+</html>
+
